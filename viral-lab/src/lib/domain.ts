@@ -246,6 +246,16 @@ export function criteriaOf(category: ScoreCategory): Record<string, string> {
   return SCORE_CATEGORIES[category].criteria;
 }
 
+/** Niveles de calidad: desde qué puntaje empieza cada uno. */
+export const SCORE_LEVELS = [
+  { from: 0, label: "Para rearmar" },
+  { from: 40, label: "En desarrollo" },
+  { from: 60, label: "Sólido" },
+  { from: 75, label: "Muy bueno" },
+  { from: 88, label: "Excepcional" },
+] as const;
+export const scoreLevel = (score: number): string => SCORE_LEVELS.findLast((l) => score >= l.from)?.label ?? SCORE_LEVELS[0].label;
+
 export const SEGMENT_VERDICTS = {
   strong: { label: "Fuerte", tone: "positive" },
   good: { label: "Funciona", tone: "positive-soft" },

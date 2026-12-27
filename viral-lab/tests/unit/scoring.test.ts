@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { EVALUATED_CATEGORIES, criteriaOf, type Confidence, type EvaluatedCategory } from "@/lib/domain";
+import { EVALUATED_CATEGORIES, criteriaOf, scoreLevel, type Confidence, type EvaluatedCategory } from "@/lib/domain";
 import type { TechnicalReport } from "@/lib/types";
 import { sanitizeEvaluation } from "@/server/analysis/sanitize";
 import { runEligibility } from "@/server/scoring/eligibility";
-import { computeScore, scoreLevel, type CategoryEvaluation } from "@/server/scoring/engine";
+import { computeScore, type CategoryEvaluation } from "@/server/scoring/engine";
 import { DEFAULT_WEIGHTS, assertValidWeights, effectiveWeights } from "@/server/scoring/weights";
 import { evaluationReply } from "../helpers/anthropic-stub";
 

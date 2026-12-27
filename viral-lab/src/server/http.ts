@@ -56,3 +56,5 @@ export async function body<T extends z.ZodType>(req: NextRequest, schema: T): Pr
   }
   return schema.parse(raw);
 }
+
+export const csvSchema = z.object({ csv: z.string().min(1, "El archivo está vacío.").max(2_000_000, "El archivo supera los 2 MB.") });

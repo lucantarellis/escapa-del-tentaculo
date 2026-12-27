@@ -1,4 +1,4 @@
-import { EVALUATED_CATEGORIES, SCORE_CATEGORIES, criteriaOf, type Confidence, type ContentCategory, type EvaluatedCategory, type Goal } from "@/lib/domain";
+import { EVALUATED_CATEGORIES, SCORE_CATEGORIES, criteriaOf, scoreLevel, type Confidence, type ContentCategory, type EvaluatedCategory, type Goal } from "@/lib/domain";
 import type { CategoryCriterion, CategoryResult, EligibilityCheck, ScoringWeights, TechnicalReport } from "@/lib/types";
 import { measuredCriteria } from "./measured";
 import { effectiveWeights } from "./weights";
@@ -99,14 +99,6 @@ function mergeCriteria(key: EvaluatedCategory, fromAI: CategoryEvaluation["crite
 
 /** Las categorías se muestran de 5 en 5: una nota por rúbrica no justifica más precisión. */
 const toStep = (value: number) => Math.round(value / 5) * 5;
-
-export function scoreLevel(score: number): string {
-  if (score >= 88) return "Excepcional";
-  if (score >= 75) return "Muy bueno";
-  if (score >= 60) return "Sólido";
-  if (score >= 40) return "En desarrollo";
-  return "Para rearmar";
-}
 
 /** Categoría 12: se deriva de las otras y no suma al score, para no contar dos veces lo mismo. */
 const PERFORMANCE_MIX: [EvaluatedCategory, number][] = [

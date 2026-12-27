@@ -101,6 +101,11 @@ export async function algorithmData(platform: SinglePlatform) {
 }
 export type AlgorithmData = Awaited<ReturnType<typeof algorithmData>>;
 
+export async function recentChanges(limit: number) {
+  return db().query.platformChanges.findMany({ where: ne(platformChanges.status, "rejected"), orderBy: desc(platformChanges.detectedAt), limit });
+}
+export type ChangeRow = Awaited<ReturnType<typeof recentChanges>>[number];
+
 export async function nicheIntelligence(market: string) {
   const rows = await listTrends({ market }, 300);
   return CONTENT_CATEGORY_KEYS.flatMap((niche) => {

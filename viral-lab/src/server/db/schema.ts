@@ -451,6 +451,10 @@ export const publicationsRelations = relations(publications, ({ one }) => ({
 export const optimizationsRelations = relations(optimizations, ({ one }) => ({
   analysis: one(analyses, { fields: [optimizations.analysisId], references: [analyses.id] }),
 }));
+export const comparisonsRelations = relations(comparisons, ({ one }) => ({
+  analysisA: one(analyses, { fields: [comparisons.analysisAId], references: [analyses.id], relationName: "a" }),
+  analysisB: one(analyses, { fields: [comparisons.analysisBId], references: [analyses.id], relationName: "b" }),
+}));
 export const trendsRelations = relations(trends, ({ many }) => ({ observations: many(trendObservations) }));
 export const trendObservationsRelations = relations(trendObservations, ({ one }) => ({
   trend: one(trends, { fields: [trendObservations.trendId], references: [trends.id] }),

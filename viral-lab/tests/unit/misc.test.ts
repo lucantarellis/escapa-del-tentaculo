@@ -7,7 +7,7 @@ import { buildInsights, interactionRate, type InsightRow } from "@/server/servic
 import { categoryPerformance, median } from "@/server/services/publications";
 import { localStorageDriver, verifyLocalSignature } from "@/server/storage/local";
 import { assertSafeKey } from "@/server/storage/types";
-import { parseAudioLog, parseRanges } from "@/server/video/measure";
+import { colorCuts, parseAudioLog, parseRanges } from "@/server/video/measure";
 import { buildSegments, speechBetween } from "@/server/video/segments";
 import { assertAcceptableUpload, sniffContainer } from "@/server/video/validate";
 
@@ -119,5 +119,14 @@ describe("optimizador", () => {
   it("rechaza una portada sobre un fotograma inexistente", () => {
     const raw = { bestFrame: "F9", why: "", text: "", composition: "", legibility: "", alternatives: [] };
     expect(() => anchor("cover", raw, { segments: 2, durationSec: 5, platforms: [], frames: [{ ref: "F1", segment: 0, time: 1 }] })).toThrow(/no existe/);
+  });
+});
+
+describe("cortes por color", () => {
+  const at = (diffs: number[]) => diffs.map((diff, i) => ({ t: i / 10, diff }));
+  it("detecta un salto de un solo cuadro aunque la luz no cambie", () => expect(colorCuts(at([0.7, 0.6, 36, 0.1]))).toEqual([0.2]));
+  it("no confunde movimiento ni destellos con cortes", () => {
+    expect(colorCuts(at([9, 14, 16, 15]))).toEqual([]);
+    expect(colorCuts(at([0, 30, 30, 0]))).toEqual([]);
   });
 });

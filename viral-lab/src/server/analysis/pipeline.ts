@@ -300,7 +300,7 @@ async function creatorContext(userId: string) {
 
 /* --------------------------------- Resultado -------------------------------- */
 
-function buildResult(input: {
+export function buildResult(input: {
   clean: CleanEvaluation; outcome: ReturnType<typeof computeScore>; eligibility: AnalysisResult["eligibility"]; trendMatches: TrendMatch[];
   knowledge: Knowledge; transcript: Transcript; trendNote: string | null; frames: number;
 }): AnalysisResult {

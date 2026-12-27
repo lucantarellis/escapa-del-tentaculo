@@ -74,7 +74,8 @@ async function stripsOf(ids: string[]) {
 
 /** Análisis terminados que se pueden comparar, o a los que se les pueden cargar resultados. */
 export async function completedAnalyses(userId: string) {
-  return db().select({ id: analyses.id, title: videos.title, score: analyses.score, platform: analyses.platform, goal: analyses.goal, createdAt: analyses.createdAt, videoId: videos.id })
+  return db().select({ id: analyses.id, title: videos.title, score: analyses.score, platform: analyses.platform, goal: analyses.goal, category: analyses.category,
+    audience: analyses.audience, intent: analyses.intent, market: analyses.market, createdAt: analyses.createdAt, videoId: videos.id })
     .from(analyses).innerJoin(videos, eq(videos.id, analyses.videoId))
     .where(and(eq(analyses.userId, userId), eq(analyses.status, "completed"), isNotNull(analyses.score)))
     .orderBy(desc(analyses.createdAt)).limit(200);

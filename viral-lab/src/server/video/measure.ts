@@ -63,12 +63,14 @@ export async function measureVideo(file: string, probe: VideoProbe, signal?: Abo
 
 async function videoPass(file: string, probe: VideoProbe, signal?: AbortSignal): Promise<VideoPass> {
   const cuts: number[] = [];
+  const chroma: { t: number; diff: number }[] = [];
   const buckets: { motion: number[]; luma: number[] }[] = [];
   let contrastSum = 0, saturationSum = 0, frames = 0, time = 0;
 
   const onStdoutLine = (line: string) => {
     if (line.startsWith("frame:")) {
       time = Number(/pts_time:([\d.]+)/.exec(line)?.[1] ?? time);
+      chroma.push({ t: time, diff: 0 });
       frames++;
       return;
     }
@@ -84,6 +86,7 @@ async function videoPass(file: string, probe: VideoProbe, signal?: AbortSignal):
       case "lavfi.signalstats.YAVG": bucket.luma.push(value); break;
       case "lavfi.signalstats.YHIGH": contrastSum += value; break;
       case "lavfi.signalstats.YLOW": contrastSum -= value; break;
+      case "lavfi.signalstats.UDIF": case "lavfi.signalstats.VDIF": if (chroma.length) chroma[chroma.length - 1].diff += value; break;
       case "lavfi.signalstats.SATAVG": saturationSum += value; break;
     }
   };
@@ -98,7 +101,7 @@ async function videoPass(file: string, probe: VideoProbe, signal?: AbortSignal):
   const duration = probe.durationSec;
   return {
     // Un corte en el primer o último fotograma es ruido del contenedor.
-    cuts: dedupeCuts(cuts.filter((c) => c > 0.15 && c < duration - 0.1)),
+    cuts: dedupeCuts([...cuts, ...colorCuts(chroma)].filter((c) => c > 0.15 && c < duration - 0.1)),
     motion: buckets.map((b) => (b ? mean(b.motion) : 0)),
     brightness: buckets.map((b) => (b ? mean(b.luma) : 0)),
     contrast: round(contrastSum / Math.max(1, frames), 1),
@@ -158,6 +161,17 @@ export function parseRanges(text: string, startRe: RegExp, endRe: RegExp, durati
   const starts = [...text.matchAll(startRe)].map((m) => Math.max(0, Number(m[1])));
   const ends = [...text.matchAll(endRe)].map((m) => Number(m[1]));
   return starts.map((start, i) => ({ start: round(start, 2), end: round(Math.min(ends[i] ?? duration, duration), 2) })).filter((r) => r.end > r.start);
+}
+
+/**
+ * scdet solo mira la luminancia y se pierde los cortes entre planos con la misma luz y distinto color.
+ * Un corte es un salto de un solo cuadro: si los vecinos también saltan, es movimiento o un destello.
+ */
+export function colorCuts(frames: { t: number; diff: number }[]): number[] {
+  return frames.flatMap(({ t, diff }, i) => {
+    const around = Math.max(frames[i - 1]?.diff ?? 0, frames[i + 1]?.diff ?? 0, 0.5);
+    return diff > 12 && diff > around * 4 ? [t] : [];
+  });
 }
 
 function dedupeCuts(cuts: number[]): number[] {

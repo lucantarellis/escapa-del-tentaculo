@@ -3,7 +3,7 @@ import { EVALUATED_CATEGORIES, GOALS, SCORE_CATEGORIES, type Goal } from "@/lib/
 import type { ComparisonResult, TechnicalReport } from "@/lib/types";
 import { db, schema } from "@/server/db";
 import { AppError, notFound } from "@/server/errors";
-import { consumeCredits, requireFeature } from "./usage";
+import { consumeCredits, refundCredits, requireFeature } from "./usage";
 import { notify } from "./notifications";
 
 const { analyses, comparisons } = schema;
@@ -107,6 +107,7 @@ export async function resolveComparisonsFor(analysisId: string) {
     if (pair.length < 2 || pair.some((p) => !DONE.includes(p.status))) continue;
     if (pair.some((p) => p.status !== "completed" || p.score === null || !p.technical)) {
       await db().update(comparisons).set({ status: "failed", errorMessage: "Uno de los dos análisis no llegó a un resultado con puntaje." }).where(eq(comparisons.id, row.id));
+      await refundCredits(row.id);
       continue;
     }
     const side = (id: string): ComparableAnalysis => {
@@ -126,5 +127,6 @@ export async function getComparison(userId: string, id: string) {
 }
 
 export async function listComparisons(userId: string) {
-  return db().query.comparisons.findMany({ where: eq(comparisons.userId, userId), orderBy: desc(comparisons.createdAt), limit: 30 });
+  const side = { columns: { score: true }, with: { video: { columns: { title: true } } } } as const;
+  return db().query.comparisons.findMany({ where: eq(comparisons.userId, userId), orderBy: desc(comparisons.createdAt), limit: 30, with: { analysisA: side, analysisB: side } });
 }

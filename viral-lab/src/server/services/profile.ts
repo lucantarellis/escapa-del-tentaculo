@@ -9,7 +9,8 @@ import { DEFAULT_ALERTS } from "@/server/intelligence/alerts";
 
 const { alertPreferences, creatorProfiles } = schema;
 const list = <T extends string>(keys: T[]) => z.array(z.enum(keys as [T, ...T[]])).max(keys.length).transform((v) => [...new Set(v)]);
-const text = (max: number) => z.string().trim().max(max, `Usá hasta ${max} caracteres.`).default("");
+// Sin valores por defecto: en una actualización parcial, un default borraría lo que no se envió.
+const text = (max: number) => z.string().trim().max(max, `Usá hasta ${max} caracteres.`);
 
 export const profileSchema = z.object({
   niche: text(160), contentCategories: list<ContentCategory>(CONTENT_CATEGORY_KEYS), audience: text(400), goals: list<Goal>(GOAL_KEYS), visualStyle: text(400), tone: text(400),

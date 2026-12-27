@@ -34,7 +34,7 @@ export const sourceSchema = z.object({
   type: z.enum(["newsroom", "support", "guidelines", "creators", "business", "transparency", "report", "agency", "api", "feed", "other"]),
   reliability: oneOf<Reliability>(["official", "secondary", "observation"]),
   adapter: z.enum(["rss", "webpage", "manual"]),
-  notes: z.string().trim().max(500).default(""),
+  notes: z.string().trim().max(500),
 });
 
 export async function createSource(input: z.infer<typeof sourceSchema>) {
@@ -45,11 +45,12 @@ export async function createSource(input: z.infer<typeof sourceSchema>) {
 
 export async function updateSource(id: string, input: Partial<z.infer<typeof sourceSchema>> & { enabled?: boolean }) {
   if (input.url) assertPublicUrl(input.url);
-  const moved = input.url || input.adapter;
+  const before = await db().query.sources.findFirst({ where: eq(sources.id, id) });
+  if (!before) throw notFound("La fuente");
+  const moved = (input.url && input.url !== before.url) || (input.adapter && input.adapter !== before.adapter);
   const [row] = await db().update(sources).set({
-    ...input, ...(moved && { etag: null, lastModified: null, consecutiveErrors: 0, lastError: null, availability: input.adapter === "manual" ? "manual" as const : "unknown" as const }),
+    ...input, ...(moved && { etag: null, lastModified: null, consecutiveErrors: 0, lastError: null, availability: (input.adapter ?? before.adapter) === "manual" ? "manual" as const : "unknown" as const }),
   }).where(eq(sources.id, id)).returning();
-  if (!row) throw notFound("La fuente");
   return row;
 }
 
