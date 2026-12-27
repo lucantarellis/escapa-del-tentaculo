@@ -1,6 +1,6 @@
 /**
  * Pasa el video de la demo por el mismo circuito que un video real: medición, intervalos, chequeos y score.
- * Lo único escrito a mano es la evaluación (evaluation.ts). Uso: npm run demo:build, con la base ya sembrada.
+ * Lo único redactado de antemano es la evaluación (evaluation.ts). Uso: npm run demo:build, con la base ya sembrada.
  */
 import "../env";
 import fs from "node:fs/promises";
@@ -41,7 +41,7 @@ if (missing.length || clean.timeline.size !== segments.length) throw new Error(`
 const transcript = { status: "no_speech" as const, provider: null, language: null, text: "", segments: [], note: "El video no tiene voz: el mensaje va en los textos de pantalla." };
 const outcome = computeScore({ evaluations: clean.categories, technical, weights: knowledge.weights, goal: settings.goal, category: settings.category, eligibility });
 const result = buildResult({ clean, outcome, eligibility, trendMatches: [], knowledge, transcript, trendNote: null, frames: segments.length });
-result.limitations = ["La evaluación de esta demo la escribió una persona mirando el video. En un análisis real la hace la IA.", "La demo no compara con tendencias porque es una foto fija y quedarían desactualizadas."];
+result.limitations = ["La evaluación de esta demo es un ejemplo redactado de antemano para mostrar el formato. En un análisis real se genera para tu video.", "La demo no compara con tendencias porque es una foto fija y quedarían desactualizadas."];
 
 const now = new Date().toISOString();
 await fs.writeFile("src/demo/data.json", JSON.stringify({

@@ -18,7 +18,7 @@ VIRAL LAB analiza un video antes de publicarlo en TikTok, Instagram Reels o YouT
 | **Biblioteca, Estadísticas y Perfil** | Historial, resultados reales después de publicar y contexto del creador |
 | **Administración** | Fuentes, señales, cambios por aprobar, tendencias, versiones de scoring, tareas y cuentas |
 
-La demo pública está en `/demo`. Muestra un ejemplo escrito a mano, etiquetado como tal, y no pasa por el motor.
+La demo pública está en `/demo`. Las mediciones y el cálculo del score son reales; la evaluación es un ejemplo redactado de antemano, y la página lo aclara. No llama a ninguna IA.
 
 ## Ponerlo en marcha
 

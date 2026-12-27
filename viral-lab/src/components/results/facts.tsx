@@ -42,7 +42,7 @@ export function HowScored({ analysis, demo }: { analysis: AnalysisDetail; demo?:
   const version = k?.scoringVersions[0];
   return (
     <div className="space-y-4 text-sm text-muted">
-      <p>{demo ? "En esta demo las notas de cada criterio están escritas a mano." : "La IA pone una nota de 0 a 4 por criterio y cita la evidencia. Lo que se puede medir en el archivo, se mide."} El score lo calcula siempre el mismo código, con estos pesos:</p>
+      <p>{demo ? "En esta demo las notas de cada criterio son un ejemplo redactado de antemano." : "La IA pone una nota de 0 a 4 por criterio y cita la evidencia. Lo que se puede medir en el archivo, se mide."} El score lo calcula siempre el mismo código, con estos pesos:</p>
       {weights.length > 0 && (
         <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
           {weights.map((c) => <li key={c.key} className="flex justify-between gap-3 border-b py-1"><span>{SCORE_CATEGORIES[c.key].label}</span><span className="text-ink tabular-nums">{number(c.weight, 1)}%</span></li>)}

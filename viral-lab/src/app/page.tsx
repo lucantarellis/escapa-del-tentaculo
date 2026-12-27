@@ -46,7 +46,7 @@ export default async function LandingPage() {
         </section>
         <section aria-label="Timeline de ejemplo">
           <LandingStrip initial={worst} segments={analysis.segments.map((s) => ({ idx: s.idx, startSec: s.startSec, endSec: s.endSec, frameUrl: s.frameUrl, verdict: s.verdict, observation: s.observation, recommendation: s.recommendation }))} />
-          <p className="mt-3 text-[13px] text-faint">Ejemplo con un video propio. Los tramos y las mediciones salen del archivo; la evaluación la escribió una persona para mostrar el formato.</p>
+          <p className="mt-3 text-[13px] text-faint">Ejemplo con un video propio. Los tramos y las mediciones salen del archivo; la evaluación es un ejemplo redactado de antemano para mostrar el formato.</p>
         </section>
         <section className="mt-24">
           <h2 className="max-w-[22ch] text-3xl font-bold tracking-[-0.03em]">Cinco preguntas y lo que respondió para ese video</h2>

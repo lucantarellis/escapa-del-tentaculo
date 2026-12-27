@@ -2,7 +2,7 @@ import type { ContentProfile } from "@/lib/types";
 import type { RawEvaluation } from "@/server/analysis/schemas";
 
 /**
- * Evaluación de ejemplo escrita a mano mirando el video. La interfaz lo aclara siempre.
+ * Evaluación de ejemplo, redactada de antemano a partir de los fotogramas y las mediciones del video. La interfaz lo aclara siempre.
  * Tiene la misma forma que devuelve la IA y pasa por el mismo saneado y el mismo cálculo de score.
  */
 export const profile: ContentProfile = {
