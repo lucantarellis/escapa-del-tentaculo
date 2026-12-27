@@ -99,10 +99,12 @@ const Figure = ({ children }: { children: React.ReactNode }) => <span className=
 function Statement({ data }: { data: DashboardData }) {
   if (!data.analyzed) return <>Subí tu primer video y mirá qué lo hace fuerte antes de publicarlo.</>;
   const best = data.strengths[0], worst = data.opportunities[0];
+  // Con menos de 5 puntos entre la mejor y la peor no hay nada que destacar.
+  const clear = best && worst && best.average - worst.average >= 5;
   return (
     <>
       Analizaste <Figure>{plural(data.analyzed, "video", "videos")}</Figure>, con <Figure>{data.average} puntos</Figure>{data.analyzed > 1 ? " de promedio" : ""}.
-      {best && worst && <span className="text-muted"> Lo más firme es {lower(best.label)}. Lo que más margen tiene, {lower(worst.label)}.</span>}
+      {clear && <span className="text-muted"> Lo más firme es {lower(best.label)}. Lo que más margen tiene, {lower(worst.label)}.</span>}
     </>
   );
 }

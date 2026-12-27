@@ -144,6 +144,10 @@
   font-size: 0.8em;
   letter-spacing: -0.01em;
 }
+/* Desvanece los bordes de una fila que se desplaza de costado. */
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 2rem), transparent);
+}
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }

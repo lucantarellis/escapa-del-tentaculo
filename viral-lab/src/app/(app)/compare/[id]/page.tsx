@@ -56,7 +56,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ id:
             <ol className="max-w-3xl divide-y border-y">{r.reasons.map((x, i) => <li key={x} className="grid grid-cols-[28px_minmax(0,1fr)] py-3.5 text-[15px]"><span className="font-display font-semibold text-faint">{i + 1}</span>{x}</li>)}</ol>
           </Section>
           <Section title="Punto por punto" className="mt-14">
-            <div className="card overflow-x-auto">
+            <div className="card relative overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead className="border-b text-[13px] text-faint"><tr><th scope="col" className="px-5 py-3 font-normal">Categoría</th><th scope="col" className="w-28 px-3 font-normal">Versión A</th><th scope="col" className="w-28 px-3 font-normal">Versión B</th><th scope="col" className="px-5 font-normal max-md:hidden">Qué marca la diferencia</th></tr></thead>
                 <tbody>

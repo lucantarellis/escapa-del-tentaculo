@@ -22,6 +22,8 @@ const csp = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: { root: path.resolve(import.meta.dirname) },
   outputFileTracingRoot: path.resolve(import.meta.dirname),
   serverExternalPackages: ["pg", "pg-boss", "nodemailer"],

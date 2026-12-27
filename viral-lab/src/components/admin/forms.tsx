@@ -1,5 +1,6 @@
 "use client";
 
+import { ADAPTERS, SOURCE_TYPES } from "./labels";
 import { FileUp, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,8 +11,6 @@ import { CONTENT_CATEGORIES, GLOBAL_MARKET, MARKETS, PLATFORMS, RELIABILITY, SIG
 import { ApiForm } from "./action";
 
 const PLATFORM_OPTIONS = [{ value: "all", label: "Todas" }, ...optionsOf(TREND_PLATFORMS)];
-export const SOURCE_TYPES = { newsroom: "Newsroom", support: "Centro de ayuda", guidelines: "Normas", creators: "Para creadores", business: "Para empresas", transparency: "Transparencia", report: "Informe", agency: "Agencia", api: "API", feed: "Feed", other: "Otra" };
-export const ADAPTERS = { rss: "Feed RSS o Atom", webpage: "Página pública", manual: "Carga manual" };
 const SOURCE_RELIABILITY = (["official", "secondary", "observation"] as const).map((v) => ({ value: v, label: RELIABILITY[v].label, hint: RELIABILITY[v].description }));
 
 export interface SourceValues { id: string; name: string; url: string; platform: string; type: string; reliability: Reliability; adapter: string; notes: string }

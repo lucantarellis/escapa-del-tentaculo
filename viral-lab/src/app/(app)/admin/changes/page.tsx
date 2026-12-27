@@ -30,7 +30,7 @@ export default async function ChangesPage() {
               <p className="mt-2 max-w-prose text-sm text-muted">{c.summary}</p>
               {c.excerpt && c.excerpt !== c.summary && <details className="mt-3 text-sm"><summary className="text-accent-ink">Ver el texto que cambió</summary><p className="mt-2 max-h-60 max-w-prose overflow-y-auto border-l-2 pl-3 text-[13px] whitespace-pre-line text-muted">{c.excerpt}</p></details>}
               {c.proposal?.adaptation && <p className="mt-3 max-w-prose text-sm"><span className="font-medium">Cómo podría adaptarse VIRAL LAB. </span><span className="text-muted">{c.proposal.adaptation}</span></p>}
-              <Provenance className="mt-3" sourceName={c.sourceName} sourceUrl={c.sourceUrl} reliability={c.reliability} verifiedAt={c.detectedAt} kind="signal" extra={c.publishedAt ? `Publicado el ${longDate(c.publishedAt)}` : undefined} />
+              <Provenance className="mt-3" sourceName={c.sourceName} sourceUrl={c.sourceUrl} reliability={c.reliability} verifiedAt={c.detectedAt} basis="detected" kind="signal" extra={c.publishedAt ? `Publicado el ${longDate(c.publishedAt)}` : undefined} />
               <ReviewChange id={c.id} proposal={c.proposal} signalTitles={titles} />
             </li>
           ))}

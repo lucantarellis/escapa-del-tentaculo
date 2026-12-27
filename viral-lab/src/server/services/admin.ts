@@ -292,7 +292,7 @@ export async function forceRun(job: string, by: string, sourceId?: string) {
 export async function listUsers() {
   return db().select({
     id: user.id, name: user.name, email: user.email, role: user.role, plan: user.plan, createdAt: user.createdAt,
-    analyses: sql<number>`(select count(*) from analyses a where a.user_id = ${user.id})`.mapWith(Number),
+    analyses: sql<number>`(select count(*) from analyses a where a.user_id = "user"."id")`.mapWith(Number),
   }).from(user).orderBy(desc(user.createdAt)).limit(200);
 }
 

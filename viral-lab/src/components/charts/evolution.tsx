@@ -12,7 +12,7 @@ export function EvolutionChart({ data, average }: { data: EvolutionPoint[]; aver
   const points = data.map((d) => ({ ...d, range: [d.low, d.high] }));
   return (
     <figure>
-      <div className="h-60 w-full" role="img" aria-label={`Evolución del score en ${data.length} análisis, de ${data[0]?.score} a ${data.at(-1)?.score}`}>
+      <div className="h-60 w-full overflow-x-clip" role="img" aria-label={`Evolución del score en ${data.length} análisis, de ${data[0]?.score} a ${data.at(-1)?.score}`}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 600, height: 240 }}>
           <ComposedChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: -18 }}>
             <CartesianGrid vertical={false} stroke="var(--line)" />

@@ -45,7 +45,7 @@ export function Filmstrip({ segments, selected, onSelect, playhead, video }: {
   };
 
   return (
-    <div ref={scroller} className="no-scrollbar overflow-x-auto pt-1 pb-1">
+    <div ref={scroller} className="no-scrollbar relative overflow-x-auto pt-1 pb-1">
       <div role="tablist" aria-label="Intervalos del video" className="relative flex" style={{ minWidth: segments.length * 58 }}
         onKeyDown={(e) => {
           const step = { ArrowRight: selected + 1, ArrowLeft: selected - 1, Home: 0, End: segments.length - 1 }[e.key];
@@ -61,7 +61,7 @@ export function Filmstrip({ segments, selected, onSelect, playhead, video }: {
               aria-label={`${clock(s.startSec)} a ${clock(s.endSec)}. ${s.locked ? "Disponible en Pro" : s.verdict ? SEGMENT_VERDICTS[s.verdict].label : "Sin evaluar"}`}
               className="group relative min-w-0 px-px text-left first:pl-0 last:pr-0" style={{ flex: `${Math.max(0.1, s.endSec - s.startSec)} 0 0` }}>
               <span className={cn("relative block h-28 overflow-hidden bg-line transition-[opacity,filter] sm:h-36", i === 0 && "rounded-l-lg", i === segments.length - 1 && "rounded-r-lg", !on && "opacity-70 group-hover:opacity-100", s.locked && "grayscale")}>
-                {s.frameUrl && <img src={s.frameUrl} alt="" className="size-full object-cover" loading="lazy" draggable={false} />}
+                {s.frameUrl && <img src={s.frameUrl} alt="" className="size-full object-cover object-[50%_28%]" loading="lazy" draggable={false} />}
                 {on && <span className="absolute inset-0 ring-[3px] ring-accent ring-inset" style={{ borderRadius: i === 0 ? "8px 0 0 8px" : i === segments.length - 1 ? "0 8px 8px 0" : 0 }} />}
                 {s.locked && <Lock className="absolute top-1.5 right-1.5 size-3.5 text-white drop-shadow" aria-hidden />}
               </span>

@@ -139,7 +139,7 @@ async function execute(row: Row, dir: string, stages: StageTracker, signal?: Abo
         parts: evaluationParts({
           brief, profile, technical, transcript, segments, frames, creator: creator?.context ?? null,
           signals: refs.map(({ ref, signal: s }) => ({
-            ref, platform: s.platform, kind: signalKindLabel(s.kind), title: s.title, description: s.description, weightNote: s.weightNote, reliability: s.reliability,
+            ref, platform: s.platform, kind: signalKindLabel(s.kind), title: s.title, description: s.description, weightNote: s.weightNote, reliability: s.verification === "search_extract" ? `${s.reliability}, sin confirmar en el documento` : s.reliability,
           })),
         }),
       }),

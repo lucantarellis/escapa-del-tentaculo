@@ -14,11 +14,11 @@ const LIMITS = {
   signal: { fresh: 45, stale: 180 },
 } as const;
 
-export function freshness(date: Date | string, kind: TrendCategory | "signal", now = new Date()): { level: FreshnessLevel; days: number; label: string; warning: string | null } {
+export function freshness(date: Date | string, kind: TrendCategory | "signal", now = new Date(), verb = "verificado"): { level: FreshnessLevel; days: number; label: string; warning: string | null } {
   const days = Math.max(0, Math.floor((now.getTime() - new Date(date).getTime()) / DAY));
   const limits = LIMITS[kind as keyof typeof LIMITS] ?? LIMITS.trend;
   const level: FreshnessLevel = days <= limits.fresh ? "fresh" : days <= limits.stale ? "aging" : "stale";
-  const label = days === 0 ? "verificado hoy" : days === 1 ? "verificado ayer" : `verificado hace ${days} días`;
+  const label = days === 0 ? `${verb} hoy` : days === 1 ? `${verb} ayer` : `${verb} hace ${days} días`;
   return {
     level,
     days,

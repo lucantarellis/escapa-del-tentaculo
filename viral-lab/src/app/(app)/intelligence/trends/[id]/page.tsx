@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ObservationsChart } from "@/components/charts/observations";
 import { Provenance, StateBadge } from "@/components/intelligence/provenance";
 import { Badge, Notice, PageHeader, Section } from "@/components/ui/display";
-import { CONTENT_CATEGORIES, GLOBAL_MARKET, TREND_CATEGORIES, TREND_PLATFORMS, marketLabel } from "@/lib/domain";
+import { CONTENT_CATEGORIES, GLOBAL_MARKET, LANGUAGES, TREND_CATEGORIES, TREND_PLATFORMS, marketLabel } from "@/lib/domain";
 import { longDate, safeHref } from "@/lib/utils";
 import { requireUser } from "@/server/auth";
 import { orNotFound } from "@/server/pages";
@@ -23,7 +23,7 @@ export default async function TrendPage({ params }: { params: Promise<{ id: stri
   const metric = t.evidence.metric as keyof typeof METRIC | null;
   const series = t.observations.filter((o) => o.metric === metric);
   const facts: [string, string][] = [
-    ["Plataforma", TREND_PLATFORMS[t.platform]], ["Categoría", TREND_CATEGORIES[t.category]], ["Mercado", `${marketLabel(t.country)}${t.city ? `, ${t.city}` : ""}`], ["Idioma", t.language.toUpperCase()],
+    ["Plataforma", TREND_PLATFORMS[t.platform]], ["Categoría", TREND_CATEGORIES[t.category]], ["Mercado", `${marketLabel(t.country)}${t.city ? `, ${t.city}` : ""}`], ["Idioma", LANGUAGES[t.language] ?? t.language],
     ["Nichos", t.niches.map((n) => CONTENT_CATEGORIES[n]).join(", ") || "La fuente no lo indica"], ["Audiencia potencial", t.audience ?? "La fuente no lo indica"], ["Detectada", longDate(t.detectedAt)], ["Última verificación", longDate(t.lastVerifiedAt)],
   ];
   return (

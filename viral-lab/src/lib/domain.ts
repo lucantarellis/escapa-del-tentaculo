@@ -296,6 +296,7 @@ export const MARKETS = {
   BR: { label: "Brasil", language: "pt", variant: "portugués brasileño" },
 } as const;
 export type Market = keyof typeof MARKETS;
+export const LANGUAGES: Record<string, string> = { es: "Español", en: "Inglés", pt: "Portugués" };
 export const MARKET_KEYS = Object.keys(MARKETS) as Market[];
 export const GLOBAL_MARKET = "GLOBAL";
 export function marketLabel(code: string): string {

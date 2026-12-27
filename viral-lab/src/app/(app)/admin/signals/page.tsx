@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionButton } from "@/components/admin/action";
 import { SignalDialog } from "@/components/admin/forms";
-import { Provenance } from "@/components/intelligence/provenance";
+import { Provenance, signalBasis } from "@/components/intelligence/provenance";
 import { Badge, PageHeader } from "@/components/ui/display";
 import { PLATFORMS, SIGNAL_KINDS, SINGLE_PLATFORMS, type SinglePlatform } from "@/lib/domain";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,7 @@ import { requireAdmin } from "@/server/auth";
 import { db } from "@/server/db";
 
 export const metadata: Metadata = { title: "Señales" };
-const VERIFICATION = { document: "Leída en el documento", search_extract: "Tomada de un extracto de búsqueda", admin: "Confirmada por una persona" } as const;
+const VERIFICATION = { document: "Leída en el documento", admin: "Confirmada por una persona" } as const;
 
 export default async function SignalsPage({ searchParams }: { searchParams: Promise<{ platform?: string }> }) {
   await requireAdmin();
@@ -30,7 +30,7 @@ export default async function SignalsPage({ searchParams }: { searchParams: Prom
           <li key={s.id} className={cn("grid items-start gap-x-8 gap-y-3 py-5 lg:grid-cols-[minmax(0,1fr)_auto]", s.status === "obsolete" && "opacity-60")}>
             <div><div className="flex flex-wrap items-center gap-2"><h2 className="text-base font-semibold">{s.title}</h2><Badge>{SIGNAL_KINDS[s.kind]}</Badge>{s.status !== "active" && <Badge tone={s.status === "needs_review" ? "warning" : "neutral"}>{s.status === "needs_review" ? "Por confirmar" : "Obsoleta"}</Badge>}</div>
               <p className="mt-1.5 max-w-prose text-sm text-muted">{s.description}</p>
-              <Provenance className="mt-2.5" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} kind="signal" extra={VERIFICATION[s.verification]} /></div>
+              <Provenance className="mt-2.5" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} basis={signalBasis(s.verification)} kind="signal" extra={s.verification === "search_extract" ? undefined : VERIFICATION[s.verification]} /></div>
             <div className="flex gap-2"><ActionButton path={`/admin/signals/${s.id}`} body={{ action: "confirm" }} success="Señal confirmada.">{s.status === "active" ? "Volver a confirmar" : "Confirmar"}</ActionButton>{s.status !== "obsolete" && <ActionButton variant="ghost" path={`/admin/signals/${s.id}`} body={{ action: "obsolete" }} success="Señal retirada.">Marcar obsoleta</ActionButton>}</div>
           </li>
         ))}

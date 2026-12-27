@@ -35,7 +35,7 @@ export async function buildWeeklyReport(market: string, end: Date): Promise<Week
     gaps: [
       ...(caps.youtube ? [] : ["YouTube Data API sin conectar: no hay mediciones propias dentro de una red social."]),
       ...(caps.webResearch ? [] : ["Sin investigación web asistida: los formatos y estilos dependen de la carga manual."]),
-      ...(broken.length ? [`Fuentes con problemas de lectura: ${broken.map((b) => b.name).join(", ")}.`] : []),
+      ...(broken.length ? [broken.length > 3 ? `${broken.length} fuentes con problemas de lectura, entre ellas ${broken.slice(0, 3).map((b) => b.name).join(", ")}.` : `Fuentes con problemas de lectura: ${broken.map((b) => b.name).join(", ")}.`] : []),
       ...(empty.length ? [`Sin tendencias cargadas para ${marketLabel(market)} en: ${empty.map((k) => TREND_CATEGORIES[k].toLowerCase()).join(", ")}.`] : []),
     ],
   };

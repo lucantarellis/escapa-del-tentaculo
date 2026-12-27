@@ -26,13 +26,14 @@ export async function syncSources(deps: SourcesSyncDeps = {}): Promise<RunReport
   });
   const robots = new Map<string, string>();
   const details: RunDetail[] = [];
-  let changes = 0;
+  let changes = 0, read = 0;
   // De a una y sin apuro: son sitios ajenos.
   for (const source of list) {
     try {
       await assertRobotsAllow(source.url, fetchDocument, robots);
       const found = source.adapter === "rss" ? await readFeed(source, fetchDocument, ai) : await readPage(source, fetchDocument, ai);
       changes += found;
+      read++;
       details.push({ item: source.name, ok: true, message: found ? `${found} ${found === 1 ? "novedad" : "novedades"}` : "Sin cambios" });
     } catch (error) {
       const blocked = error instanceof BlockedByRobots || (error instanceof HttpStatusError && [401, 403, 451].includes(error.status));
@@ -45,7 +46,7 @@ export async function syncSources(deps: SourcesSyncDeps = {}): Promise<RunReport
     }
   }
   return {
-    summary: list.length ? `${list.length} fuentes leídas, ${changes} ${changes === 1 ? "novedad" : "novedades"} para revisar.` : "No hay fuentes automáticas habilitadas.",
+    summary: list.length ? `${read} de ${list.length} fuentes leídas, ${changes} ${changes === 1 ? "novedad" : "novedades"} para revisar.` : "No hay fuentes automáticas habilitadas.",
     details,
     skipped: !list.length,
   };

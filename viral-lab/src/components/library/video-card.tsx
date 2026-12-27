@@ -12,7 +12,7 @@ export function VideoCard({ item }: { item: LibraryItem }) {
   return (
     <Link href={`/videos/${item.id}`} className="group block min-w-0 rounded-card">
       <div className="relative aspect-[4/5] overflow-hidden rounded-card border bg-sunken dark:bg-line">
-        {item.thumbnailUrl ? <img src={item.thumbnailUrl} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <Film className="absolute inset-0 m-auto size-6 text-faint" aria-hidden />}
+        {item.thumbnailUrl ? <img src={item.thumbnailUrl} alt="" loading="lazy" className="size-full object-cover object-[50%_28%] transition-transform duration-500 group-hover:scale-[1.03]" /> : <Film className="absolute inset-0 m-auto size-6 text-faint" aria-hidden />}
         {item.durationSec !== null && <span className="timecode absolute top-2.5 right-2.5 rounded-md bg-[#0c0c12]/70 px-1.5 py-0.5 text-white">{clock(item.durationSec)}</span>}
         {a?.score != null && <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-white px-2 py-0.5 font-display text-lg font-semibold text-[#191923] tabular-nums shadow">{a.score}<span className="sr-only"> puntos</span></span>}
         {running && <span className="absolute inset-x-2.5 bottom-2.5 flex items-center gap-2 rounded-lg bg-[#0c0c12]/75 px-2.5 py-1.5 text-[13px] text-white"><LoaderCircle className="size-3.5 animate-spin" aria-hidden />Analizando</span>}

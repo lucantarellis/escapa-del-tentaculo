@@ -31,20 +31,20 @@ export default async function AnalyticsPage() {
           {points.length >= 3 && <Section title="Anticipado y real"><div className="card p-5 sm:p-6"><PredictionChart data={points} typical={data.typicalRate} /></div></Section>}
           <Categories data={data} />
           <Section title="Publicaciones" aside={plural(data.items.length, "registro", "registros")}>
-            <div className="card overflow-x-auto">
+            <div className="card relative overflow-x-auto">
               <table className="w-full min-w-[860px] text-left text-sm">
-                <thead className="border-b text-[13px] text-faint"><tr>{["Video", "Score previo", "Resultado", "Vistas", "Interacción", "Promedio visto", "Finalización", "Seguidores", ""].map((h, i) => <th key={i} scope="col" className={`px-4 py-3 font-normal ${i > 2 ? "text-right" : ""}`}>{h || <span className="sr-only">Acciones</span>}</th>)}</tr></thead>
+                <thead className="border-b text-[13px] text-faint"><tr>{["Video", "Score", "Resultado", "Vistas", "Interacción", "Visto", "Finalización", "Seguidores", ""].map((h, i) => <th key={i} scope="col" className={`px-3 py-3 font-normal first:pl-5 ${i > 2 ? "text-right" : ""}`}>{h || <span className="sr-only">Acciones</span>}</th>)}</tr></thead>
                 <tbody>
                   {data.items.map((i) => {
                     const v = i.versusTypical && VERSUS[i.versusTypical];
                     return (
                       <tr key={i.id} className="border-b last:border-0">
-                        <th scope="row" className="max-w-56 px-4 py-3 font-medium"><Link href={`/videos/${i.videoId}?a=${i.analysisId}`} className="block truncate underline-offset-4 hover:underline">{i.title}</Link>
+                        <th scope="row" className="max-w-52 py-3 pr-3 pl-5 font-medium"><Link href={`/videos/${i.videoId}?a=${i.analysisId}`} className="block truncate underline-offset-4 hover:underline">{i.title}</Link>
                           <span className="block text-[13px] font-normal text-faint">{i.url ? <a href={safeHref(i.url)} target="_blank" rel="noreferrer noopener" className="underline-offset-4 hover:underline">{PLATFORMS[i.platform].label}</a> : PLATFORMS[i.platform].label} · {shortDate(i.publishedAt)}</span></th>
-                        <td className="px-4 tabular-nums">{i.score}{i.potential !== null && <span className="block text-[13px] text-faint">potencial {i.potential}</span>}</td>
-                        <td className="px-4">{v ? <Badge tone={v.tone} icon={v.icon}>{v.label}</Badge> : <span className="text-faint">{i.rate === null ? "Faltan datos" : "Hacen falta 3 publicaciones"}</span>}</td>
+                        <td className="px-3 whitespace-nowrap tabular-nums">{i.score}{i.potential !== null && <span className="block text-[13px] text-faint">pot. {i.potential}</span>}</td>
+                        <td className="px-3 whitespace-nowrap">{v ? <Badge tone={v.tone} icon={v.icon}>{v.label}</Badge> : <span className="text-faint">{i.rate === null ? "Faltan datos" : "Hacen falta 3 publicaciones"}</span>}</td>
                         <Cell v={i.views} /><Cell v={i.rate} digits={1} suffix="%" /><Cell v={i.avgWatchSec} digits={1} suffix=" s" /><Cell v={i.completionRate} digits={1} suffix="%" /><Cell v={i.newFollowers} />
-                        <td className="px-2"><RowActions id={i.id} analyses={options} values={{ analysisId: i.analysisId, platform: i.platform, url: i.url, publishedAt: i.publishedAt.toISOString().slice(0, 10), views: i.views, likes: i.likes, comments: i.comments, shares: i.shares, saves: i.saves, newFollowers: i.newFollowers, clicks: i.clicks, avgWatchSec: i.avgWatchSec, completionRate: i.completionRate, retention3s: i.retention3s }} /></td>
+                        <td className="pr-3"><RowActions id={i.id} analyses={options} values={{ analysisId: i.analysisId, platform: i.platform, url: i.url, publishedAt: i.publishedAt.toISOString().slice(0, 10), views: i.views, likes: i.likes, comments: i.comments, shares: i.shares, saves: i.saves, newFollowers: i.newFollowers, clicks: i.clicks, avgWatchSec: i.avgWatchSec, completionRate: i.completionRate, retention3s: i.retention3s }} /></td>
                       </tr>
                     );
                   })}
@@ -59,7 +59,7 @@ export default async function AnalyticsPage() {
   );
 }
 
-const Cell = ({ v, digits = 0, suffix = "" }: { v: number | null; digits?: number; suffix?: string }) => <td className="px-4 text-right tabular-nums">{v === null ? <span className="text-faint">–</span> : `${number(v, digits)}${suffix}`}</td>;
+const Cell = ({ v, digits = 0, suffix = "" }: { v: number | null; digits?: number; suffix?: string }) => <td className="px-3 text-right whitespace-nowrap tabular-nums">{v === null ? <span className="text-faint">–</span> : `${number(v, digits)}${suffix}`}</td>;
 
 function Categories({ data }: { data: AnalyticsData }) {
   if (data.needed) return <p className="max-w-prose text-sm text-muted">{data.needed === 1 ? "Falta una publicación" : `Faltan ${data.needed} publicaciones`} con visualizaciones e interacciones para ver qué categorías se asocian con mejores resultados.</p>;

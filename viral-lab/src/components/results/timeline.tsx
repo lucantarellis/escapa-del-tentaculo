@@ -32,7 +32,7 @@ export function TimelineAnalyzer({ segments, technical, video }: {
   const { curves, cuts, probe } = technical;
   return (
     <div className="card overflow-hidden lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
-      <div className="bg-[#0c0c12] lg:border-r"><Player src={video.url} poster={video.thumbnailUrl} title={video.title} className="mx-auto h-[52dvh] max-h-[484px] rounded-none lg:sticky lg:top-4 lg:h-[484px]" /></div>
+      <div className="bg-[#0c0c12] lg:flex lg:flex-col lg:justify-center lg:border-r"><Player src={video.url} poster={video.thumbnailUrl} title={video.title} className="mx-auto h-[52dvh] max-h-[484px] rounded-none lg:sticky lg:top-4 lg:h-[484px]" /></div>
       <div className="min-w-0 p-4 sm:p-6">
         <Filmstrip segments={segments} selected={selected} onSelect={go} playhead video={ref} />
 

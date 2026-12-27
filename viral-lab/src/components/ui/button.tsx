@@ -26,7 +26,7 @@ export interface ButtonProps extends ComponentProps<"button">, VariantProps<type
 export function Button({ className, variant, size, asChild, loading, disabled, children, type, ...props }: ButtonProps) {
   if (asChild) return <Slot.Root className={cn(buttonVariants({ variant, size }), className)} {...props}>{children}</Slot.Root>;
   return (
-    <button type={type ?? "button"} className={cn(buttonVariants({ variant, size }), className)} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+    <button type={type ?? "button"} className={cn(buttonVariants({ variant, size }), loading && "[&>svg:not(.animate-spin)]:hidden", className)} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
       {loading && <LoaderCircle className="animate-spin" aria-hidden />}
       {children}
     </button>

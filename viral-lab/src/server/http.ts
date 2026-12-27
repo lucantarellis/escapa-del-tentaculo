@@ -22,7 +22,8 @@ export function route<P extends Record<string, string> = Record<string, never>>(
       const user = await currentUser();
       if (!user) throw new AppError("unauthenticated", "Tu sesión venció. Volvé a ingresar.", 401);
       if (opts.admin && user.role !== "admin") throw new AppError("forbidden", "Esta acción es solo para administradores.", 403);
-      const params = await ctx.params;
+      // Las rutas sin segmentos dinámicos reciben params indefinido.
+      const params = (await ctx.params) ?? ({} as P);
       if ("id" in params && !uuid.safeParse(params.id).success) throw new AppError("not_found", "El recurso no existe.", 404);
       const result = await handler({ req, user, params });
       return result instanceof Response ? result : NextResponse.json(result ?? { ok: true });

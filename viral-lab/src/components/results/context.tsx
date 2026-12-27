@@ -1,6 +1,6 @@
 import { CircleAlert, CircleCheck, CircleHelp, CircleX, Lightbulb, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { Provenance, StateBadge } from "@/components/intelligence/provenance";
+import { Provenance, StateBadge, signalBasis } from "@/components/intelligence/provenance";
 import { Badge, EmptyState, type Tone } from "@/components/ui/display";
 import { PLATFORMS, TREND_CATEGORIES, TREND_PLATFORMS, marketLabel, type TrendCategory } from "@/lib/domain";
 import type { AnalysisResult, EligibilityCheck, KnowledgeSnapshot, PriorityItem, TrendMatch } from "@/lib/types";
@@ -26,7 +26,7 @@ export function Priorities({ items, knowledge }: { items: PriorityItem[]; knowle
               {backed.map((s) => (
                 <div key={s.id} className="mt-3 border-l-2 border-lilac pl-3">
                   <p className="text-[13px]"><span className="font-medium">{PLATFORMS[s.platform].label}: {s.title}.</span> <span className="text-muted">{s.description}</span></p>
-                  <Provenance className="mt-1.5" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} kind="signal" />
+                  <Provenance className="mt-1.5" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} basis={signalBasis(s.verification)} kind="signal" />
                 </div>
               ))}
             </div>
@@ -56,7 +56,7 @@ export function PlatformChecks({ checks, knowledge }: { checks: EligibilityCheck
             <div className="min-w-0">
               <p><span className="font-medium">{c.label}</span> <span className="text-faint">· {PLATFORMS[c.platform].label}</span></p>
               <p className="text-muted">{c.detail}</p>
-              {s && <Provenance className="mt-1.5" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} kind="signal" />}
+              {s && <Provenance className="mt-1.5" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} basis={signalBasis(s.verification)} kind="signal" />}
             </div>
           </li>
         );

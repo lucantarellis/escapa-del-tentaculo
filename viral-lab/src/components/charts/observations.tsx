@@ -9,7 +9,7 @@ export function ObservationsChart({ data, label, reversed }: { data: { at: strin
   return (
     <figure>
       <figcaption className="mb-2 text-[13px] text-muted">{label}</figcaption>
-      <div className="h-56 w-full" role="img" aria-label={`${label}: ${data.length} mediciones, de ${number(data[0].value)} a ${number(data.at(-1)!.value)}`}>
+      <div className="h-56 w-full overflow-x-clip" role="img" aria-label={`${label}: ${data.length} mediciones, de ${number(data[0].value)} a ${number(data.at(-1)!.value)}`}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 600, height: 224 }}>
           <AreaChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke="var(--line)" />

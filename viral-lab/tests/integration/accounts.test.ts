@@ -4,7 +4,7 @@ import { closeDb, db, schema } from "@/server/db";
 import { seedKnowledge } from "@/server/intelligence/seed";
 import { stopBoss } from "@/server/queue";
 import { analysisStatus, videoDetail } from "@/server/services/analyses";
-import { compareAnalyses, createComparison } from "@/server/services/comparisons";
+import { compareAnalyses, createComparison, getComparison, resolveComparisonsFor } from "@/server/services/comparisons";
 import { dashboardData } from "@/server/services/dashboard";
 import { librarySchema, listLibrary } from "@/server/services/library";
 import { createOptimization, getOptimization, runOptimization } from "@/server/services/optimizations";
@@ -182,5 +182,18 @@ describe("comparador", () => {
     const side = (score: number) => ({ title: "x", score, low: score - 6, high: score + 6, technical: row.technical!, categories: row.categories });
     expect(compareAnalyses(side(70), side(68), "views")).toMatchObject({ winner: "tie", withinMargin: true });
     expect(compareAnalyses(side(80), side(60), "views")).toMatchObject({ winner: "a", withinMargin: false });
+  });
+});
+
+describe("comparaciones que no se pueden resolver", () => {
+  it("si una versión falla, la comparación se cierra con un motivo y devuelve el crédito", async () => {
+    const other = await analyze(owner, await uploadFile(owner, makeFixtureVideo()));
+    const before = (await usageSummary(owner)).used;
+    const id = await createComparison(owner, { analysisAId: analysisId, analysisBId: other });
+    expect((await usageSummary(owner)).used).toBe(before + 1);
+    await db().update(schema.analyses).set({ status: "failed" }).where(eq(schema.analyses.id, other));
+    await resolveComparisonsFor(other);
+    expect(await getComparison(owner, id)).toMatchObject({ status: "failed", errorMessage: expect.stringContaining("puntaje") });
+    expect((await usageSummary(owner)).used).toBe(before);
   });
 });

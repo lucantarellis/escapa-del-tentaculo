@@ -21,7 +21,7 @@ export function ChangeItem({ change: c, obsoleteTitles = [] }: { change: ChangeR
             {c.proposal?.adaptation && <div><dt className="inline font-medium">Cómo se adapta VIRAL LAB: </dt><dd className="inline text-muted">{c.proposal.adaptation}{c.status === "pending" && " Es una propuesta de IA y no se aplica hasta que alguien la apruebe."}</dd></div>}
           </dl>
         )}
-        <Provenance className="mt-3" sourceName={c.sourceName} sourceUrl={c.sourceUrl} reliability={c.reliability} verifiedAt={c.detectedAt} kind="signal" extra={c.publishedAt ? `Publicado el ${longDate(c.publishedAt)}` : undefined} />
+        <Provenance className="mt-3" sourceName={c.sourceName} sourceUrl={c.sourceUrl} reliability={c.reliability} verifiedAt={c.detectedAt} basis="detected" kind="signal" extra={c.publishedAt ? `Publicado el ${longDate(c.publishedAt)}` : undefined} />
       </div>
     </li>
   );

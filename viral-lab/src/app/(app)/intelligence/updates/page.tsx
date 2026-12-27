@@ -2,7 +2,7 @@ import { FileClock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChangeItem } from "@/components/intelligence/change";
-import { Provenance } from "@/components/intelligence/provenance";
+import { Provenance, signalBasis } from "@/components/intelligence/provenance";
 import { Badge, EmptyState, Notice, PageHeader, Section } from "@/components/ui/display";
 import { PLATFORMS, SIGNAL_KINDS, SIGNAL_KIND_KEYS, SINGLE_PLATFORMS, type SinglePlatform } from "@/lib/domain";
 import { cn, longDate } from "@/lib/utils";
@@ -24,7 +24,7 @@ export default async function UpdatesPage({ searchParams }: { searchParams: Prom
       <nav aria-label="Plataforma" className="mb-8 inline-flex gap-1 rounded-xl bg-sunken p-1 dark:bg-surface">
         {SINGLE_PLATFORMS.map((p) => <Link key={p} href={`/intelligence/updates?platform=${p}`} aria-current={p === platform ? "page" : undefined} className={cn("rounded-[9px] px-3.5 py-1.5 text-sm", p === platform ? "bg-surface font-medium shadow-card dark:bg-line" : "text-muted hover:text-ink")}>{PLATFORMS[p].label}</Link>)}
       </nav>
-      {review > 0 && <Notice tone="warning" className="mb-8" title={review === signals.length ? "Estas señales esperan su primera confirmación" : `${review} señales esperan confirmación`}>Se tomaron de extractos de búsqueda de los documentos oficiales. Una persona del equipo tiene que abrir cada documento y confirmarla. Mientras tanto se usan con confianza reducida.</Notice>}
+      {review > 0 && <Notice tone="warning" className="mb-8" title={review === signals.length ? "Estas señales esperan su primera confirmación" : `${review} señales esperan confirmación`}>Se tomaron de extractos de búsqueda de los documentos oficiales. Una persona del equipo tiene que abrir cada documento y confirmarla. Mientras tanto se usan en los análisis con ese aviso a la vista.</Notice>}
       <div className="grid items-start gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="space-y-12">
           {SIGNAL_KIND_KEYS.map((kind) => {
@@ -38,7 +38,7 @@ export default async function UpdatesPage({ searchParams }: { searchParams: Prom
                       <div className="flex flex-wrap items-center gap-2"><h3 className="text-base font-semibold">{s.title}</h3>{s.status === "needs_review" && <Badge tone="warning">Por confirmar</Badge>}{s.checkKey && <Badge tone="accent">Se chequea en tu video</Badge>}</div>
                       <p className="mt-1.5 max-w-prose text-sm text-muted">{s.description}</p>
                       <p className="mt-1.5 max-w-prose text-sm"><span className="font-medium">Peso. </span><span className="text-muted">{s.weightNote}</span></p>
-                      <Provenance className="mt-3" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} kind="signal" extra={s.effectiveFrom ? `Vigente desde ${longDate(s.effectiveFrom)}` : undefined} />
+                      <Provenance className="mt-3" sourceName={s.sourceName} sourceUrl={s.sourceUrl} reliability={s.reliability} verifiedAt={s.verifiedAt} basis={signalBasis(s.verification)} kind="signal" extra={s.effectiveFrom ? `Vigente desde ${longDate(s.effectiveFrom)}` : undefined} />
                     </li>
                   ))}
                 </ul>

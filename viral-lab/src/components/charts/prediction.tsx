@@ -9,7 +9,7 @@ export interface PredictionPoint { id: string; title: string; score: number; rat
 export function PredictionChart({ data, typical }: { data: PredictionPoint[]; typical: number | null }) {
   return (
     <figure>
-      <div className="h-72 w-full" role="img" aria-label={`Relación entre el score previo y la interacción real de ${data.length} publicaciones`}>
+      <div className="h-72 w-full overflow-x-clip" role="img" aria-label={`Relación entre el score previo y la interacción real de ${data.length} publicaciones`}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 600, height: 288 }}>
           <ScatterChart margin={{ top: 10, right: 16, bottom: 20, left: -8 }}>
             <CartesianGrid stroke="var(--line)" />

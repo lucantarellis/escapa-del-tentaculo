@@ -28,7 +28,7 @@ export default async function SettingsPage() {
     <>
       <PageHeader title="Configuración" />
       <div className="max-w-4xl divide-y border-y [&>section]:py-10">
-        <Block id="cuenta" title="Cuenta" lead={user.email}><div className="grid gap-6"><NameForm name={user.name} /><div><PasswordDialog /></div><div className="flex items-center gap-4"><span className="text-[13px] font-medium">Apariencia</span><ThemeToggle /></div></div></Block>
+        <Block id="cuenta" title="Cuenta" lead={user.email}><div className="grid gap-6"><NameForm name={user.name} /><div><PasswordDialog /></div><div className="flex items-center gap-4"><span className="text-[13px] font-medium">Apariencia</span><div className="w-64"><ThemeToggle /></div></div></div></Block>
         <Block id="mercado" title="Mercado" lead="Desde dónde mirás las tendencias."><MarketForm market={profile.market} /></Block>
         <Block id="plan" title="Plan y uso" lead={`Los créditos se renuevan el ${longDate(renews)}.`}>
           <div className="mb-8">

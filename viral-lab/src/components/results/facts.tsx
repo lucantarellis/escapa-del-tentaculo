@@ -18,9 +18,12 @@ export function TranscriptBlock({ transcript }: { transcript: Transcript | null 
   );
 }
 
+/** ffprobe devuelve la familia completa ("mov,mp4,m4a,3gp…"). */
+const CONTAINER = (name: string) => (name.includes("webm") ? "WebM" : name.includes("mp4") ? "MP4 o MOV" : name.toUpperCase());
+
 export function TechnicalFacts({ t }: { t: TechnicalReport }) {
   const rows: [string, string][] = [
-    ["Archivo", `${t.probe.container.toUpperCase()} · ${t.probe.videoCodec}${t.probe.audioCodec ? ` + ${t.probe.audioCodec}` : ""}`],
+    ["Archivo", `${CONTAINER(t.probe.container)} · ${t.probe.videoCodec}${t.probe.audioCodec ? ` + ${t.probe.audioCodec}` : ""}`],
     ["Imagen", `${t.probe.width}×${t.probe.height} · ${number(t.probe.fps, 2)} fps`],
     ["Duración", `${number(t.probe.durationSec, 1)} s`],
     ["Cortes", t.cuts.length ? `${t.cuts.length} (${number(t.cutsPerMinute, 1)} por minuto)` : "Ninguno"],

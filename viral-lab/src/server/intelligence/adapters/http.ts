@@ -62,6 +62,13 @@ const guardedLookup: net.LookupFunction = (hostname, options, callback) => {
   });
 };
 
+function connectionMessage(error: NodeJS.ErrnoException, host: string): string {
+  if (error.name === "TimeoutError" || error.code === "ETIMEDOUT") return `${host} no respondió a tiempo.`;
+  if (error.code === "ENOTFOUND" || error.code === "EAI_AGAIN") return `No se encontró ${host}. Puede ser la dirección o la salida a internet de este servidor.`;
+  if (error.code === "ECONNREFUSED" || error.code === "ECONNRESET") return `${host} rechazó la conexión.`;
+  return error.message;
+}
+
 function request(url: URL, headers: Record<string, string>, timeoutMs: number): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: Buffer }> {
   return new Promise((resolve, reject) => {
     const client = url.protocol === "https:" ? https : http;
@@ -82,7 +89,7 @@ function request(url: URL, headers: Record<string, string>, timeoutMs: number): 
       stream.on("error", reject);
       res.on("error", reject);
     });
-    req.on("error", reject);
+    req.on("error", (error: NodeJS.ErrnoException) => reject(new Error(connectionMessage(error, url.hostname), { cause: error })));
   });
 }
 

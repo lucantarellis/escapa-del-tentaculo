@@ -56,7 +56,7 @@ function Points({ title, items, tone }: { title: string; items: { text: string; 
   return (
     <div>
       <h3 className="mb-2 font-sans text-sm font-medium">{title}</h3>
-      {items.length ? <ul className="space-y-2.5 text-sm">{items.map((i) => <li key={i.text} className="space-y-1"><Badge tone={tone}>{i.category}</Badge><p className="text-muted">{i.text}</p></li>)}</ul> : <p className="text-sm text-faint">Nada destacado.</p>}
+      {items.length ? <ul className="space-y-2.5 text-sm">{items.map((i) => <li key={i.category} className="space-y-1"><Badge tone={tone}>{i.category}</Badge><p className="text-muted">{i.text}</p></li>)}</ul> : <p className="text-sm text-faint">Nada destacado.</p>}
     </div>
   );
 }

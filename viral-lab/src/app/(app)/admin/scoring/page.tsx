@@ -34,7 +34,7 @@ export default async function ScoringPage() {
         </Section>
       )}
       <Section title="Vigentes">
-        <div className="card overflow-x-auto">
+        <div className="card relative overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="border-b text-[13px] text-faint"><tr><th scope="col" className="px-5 py-3 font-normal">Categoría</th>{active.map((v) => <th key={v.id} scope="col" className="px-4 text-right font-normal">{PLATFORMS[v.platform].label}<span className="block">v{v.version}</span></th>)}</tr></thead>
             <tbody>{EVALUATED_CATEGORIES.map((k) => <tr key={k} className="border-b last:border-0"><th scope="row" className="px-5 py-2.5 font-normal">{SCORE_CATEGORIES[k].label}</th>{active.map((v) => <td key={v.id} className="px-4 text-right tabular-nums">{number(v.weights.base[k], 1)}%</td>)}</tr>)}</tbody>

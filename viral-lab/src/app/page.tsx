@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LandingStrip } from "@/components/landing/strip";
-import { Provenance } from "@/components/intelligence/provenance";
+import { Provenance, signalBasis } from "@/components/intelligence/provenance";
 import { Logo } from "@/components/shell/logo";
 import { ThemeToggle } from "@/components/shell/theme";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,7 @@ export default async function LandingPage() {
     <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
       <header className="flex items-center gap-2 py-5">
         <Link href="/" className="mr-auto rounded-md"><Logo /></Link>
-        <ThemeToggle />
+        <ThemeToggle compact />
         <Button asChild variant="ghost"><Link href="/login">Ingresar</Link></Button>
         <Button asChild className="max-sm:hidden"><Link href="/signup">Crear cuenta</Link></Button>
       </header>
@@ -61,7 +61,7 @@ export default async function LandingPage() {
             <p className="text-[13px] text-faint">{SIGNAL_KINDS[signal.kind as SignalKind]}</p>
             <h3 className="mt-1 text-lg font-semibold">{signal.title}</h3>
             <p className="mt-2 text-sm text-muted">{signal.description}</p>
-            <Provenance className="mt-4 border-t pt-4" sourceName={signal.sourceName} sourceUrl={signal.sourceUrl} reliability={signal.reliability} verifiedAt={signal.verifiedAt} kind="signal" />
+            <Provenance className="mt-4 border-t pt-4" sourceName={signal.sourceName} sourceUrl={signal.sourceUrl} reliability={signal.reliability} verifiedAt={signal.verifiedAt} basis={signalBasis(signal.verification)} kind="signal" />
           </div>
         </section>
         <section className="mt-24">

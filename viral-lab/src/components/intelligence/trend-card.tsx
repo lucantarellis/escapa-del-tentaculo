@@ -19,7 +19,7 @@ export function TrendCard({ trend: t, children }: { trend: TrendRow; children?: 
       {growth !== null && <p className="mt-3 text-sm"><span className="font-medium tabular-nums">{growth > 0 ? "+" : ""}{number(growth, 1)}% por día</span> <span className="text-faint">en {t.evidence.observations} mediciones</span></p>}
       {children}
       <div className="mt-auto pt-4">
-        <p className="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-faint"><MapPin className="size-3.5" aria-hidden />{t.country === GLOBAL_MARKET ? "Global, no medida en tu mercado" : marketLabel(t.country)}{t.city && `, ${t.city}`}{t.niches.length > 0 && ` · ${t.niches.slice(0, 3).map((n) => CONTENT_CATEGORIES[n]).join(", ")}`}</p>
+        <p className="mb-2.5 flex items-start gap-2 text-[13px] text-faint"><MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden /><span>{t.country === GLOBAL_MARKET ? "Global, no medida en tu mercado" : marketLabel(t.country)}{t.city && `, ${t.city}`}{t.niches.length > 0 && ` · ${t.niches.slice(0, 3).map((n) => CONTENT_CATEGORIES[n]).join(", ")}`}</span></p>
         <Provenance className="border-t pt-3" sourceName={t.sourceName} sourceUrl={t.sourceUrl} reliability={t.reliability} verifiedAt={t.lastVerifiedAt} kind={t.category} />
       </div>
     </article>

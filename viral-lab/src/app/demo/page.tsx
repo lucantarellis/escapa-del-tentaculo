@@ -15,7 +15,7 @@ export default function DemoPage() {
   const { video, analysis } = demoDetail();
   return (
     <div className="mx-auto max-w-[1180px] px-4 pb-20 sm:px-8">
-      <header className="flex items-center gap-2 py-5"><Link href="/" className="mr-auto rounded-md"><Logo /></Link><ThemeToggle /><Button asChild><Link href="/signup">Analizar mi video</Link></Button></header>
+      <header className="flex items-center gap-2 py-5"><Link href="/" className="mr-auto rounded-md"><Logo /></Link><ThemeToggle compact /><Button asChild><Link href="/signup">Analizar mi video</Link></Button></header>
       <Notice icon={FlaskConical} className="mb-8" title="Estás viendo la demo">El video es nuestro. Los cortes, el volumen, los tramos y los chequeos se midieron sobre el archivo, y el score lo calculó el mismo código que usa el producto. Las observaciones y las notas las escribió una persona: en tu análisis las hace la IA.</Notice>
       <PageHeader eyebrow="Demo" title={video.title} lead={`${PLATFORMS[analysis.platform].label} · ${GOALS[analysis.goal]} · ${CONTENT_CATEGORIES[analysis.category]}`} />
       <Results video={video} analysis={analysis} demo />

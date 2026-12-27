@@ -10,12 +10,8 @@ export function ScoreScale({ score, low, high }: { score: number; low: number; h
         <span className="absolute top-1/2 h-5 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-2 ring-surface" style={{ left: `${score}%` }} />
         {SCORE_LEVELS.slice(1).map((l) => <span key={l.from} className="absolute inset-y-0 w-px bg-surface" style={{ left: `${l.from}%` }} />)}
       </div>
-      <div className="relative mt-2 h-4 text-[11px] text-faint" aria-hidden>
-        {SCORE_LEVELS.map((l, i) => {
-          const to = SCORE_LEVELS[i + 1]?.from ?? 100;
-          const on = score >= l.from && score < (i === SCORE_LEVELS.length - 1 ? 101 : to);
-          return <span key={l.from} className={cn("absolute truncate text-center", on ? "font-medium text-ink" : "max-sm:hidden")} style={{ left: `${l.from}%`, width: on && to - l.from < 20 ? undefined : `${to - l.from}%` }}>{l.label}</span>;
-        })}
+      <div className="relative mt-2 h-4 text-[11px] text-faint tabular-nums" aria-hidden>
+        {[...SCORE_LEVELS.map((l) => l.from), 100].map((n) => <span key={n} className={cn("absolute", n === 100 ? "-translate-x-full" : n > 0 && "-translate-x-1/2")} style={{ left: `${n}%` }}>{n}</span>)}
       </div>
     </div>
   );

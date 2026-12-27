@@ -21,6 +21,7 @@ export default async function ProfilePage() {
           {!learnings?.analyses ? <p className="mt-3 text-sm text-muted">Con los primeros análisis va a aparecer acá qué te sale mejor y qué se repite. También se usa para personalizar las recomendaciones.</p> : (
             <div className="mt-1">
               <p className="text-[13px] text-faint">Calculado sobre {plural(learnings.analyses, "análisis", "análisis")}{learningsUpdatedAt && `, ${timeAgo(learningsUpdatedAt)}`}.</p>
+              {!learnings.strongest.length && !learnings.patterns.length && <p className="mt-3 text-sm text-muted">Con más videos van a aparecer acá tus puntos fuertes y lo que se repite.</p>}
               {learnings.strongest.length > 0 && <List title="Donde sos más fuerte" items={learnings.strongest} />}
               {learnings.weakest.length > 0 && <List title="Donde más podés crecer" items={learnings.weakest} />}
               {learnings.patterns.length > 0 && <div className="mt-7"><h3 className="mb-2 font-sans text-sm font-medium">Patrones</h3><ul className="space-y-3 text-sm">{learnings.patterns.map((p) => <li key={p.id} className="border-l-2 border-lilac pl-3">{p.text}<span className="mt-0.5 block text-[13px] text-faint">{p.basis}</span></li>)}</ul></div>}

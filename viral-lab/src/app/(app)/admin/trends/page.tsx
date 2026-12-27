@@ -20,7 +20,7 @@ export default async function AdminTrendsPage() {
     <>
       <PageHeader title="Tendencias" lead="Todo lo que el motor tiene guardado, de cualquier mercado. Lo que venga de investigación asistida entra como hipótesis hasta que lo confirmes." actions={<><TrendImport columns={TREND_CSV_COLUMNS} /><TrendDialog /></>} />
       {trends.length ? (
-        <div className="card overflow-x-auto">
+        <div className="card relative overflow-x-auto">
           <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="border-b text-[13px] text-faint"><tr>{["Tendencia", "Mercado", "Estado", "Confiabilidad", "Verificada", ""].map((h, i) => <th key={i} scope="col" className="px-4 py-3 font-normal">{h || <span className="sr-only">Acciones</span>}</th>)}</tr></thead>
             <tbody>

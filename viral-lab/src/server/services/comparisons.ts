@@ -1,6 +1,7 @@
 import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { EVALUATED_CATEGORIES, GOALS, SCORE_CATEGORIES, type Goal } from "@/lib/domain";
 import type { ComparisonResult, TechnicalReport } from "@/lib/types";
+import { number } from "@/lib/utils";
 import { db, schema } from "@/server/db";
 import { AppError, notFound } from "@/server/errors";
 import { consumeCredits, refundCredits, requireFeature } from "./usage";
@@ -30,12 +31,11 @@ export function compareAnalyses(a: ComparableAnalysis, b: ComparableAnalysis, go
   for (const key of EVALUATED_CATEGORIES) {
     const [ca, cb] = [catA.get(key), catB.get(key)];
     const [sa, sb] = [ca?.score ?? null, cb?.score ?? null];
-    if (sa === null && sb === null) continue;
     const comparable = sa !== null && sb !== null;
     const gap = comparable ? sa - sb : 0;
     const better = !comparable ? "na" : Math.abs(gap) < 5 ? "tie" : gap > 0 ? "a" : "b";
     const leader = gap >= 0 ? ca : cb;
-    rows.push({ key, label: SCORE_CATEGORIES[key].label, a: sa === null ? "No aplica" : String(sa), b: sb === null ? "No aplica" : String(sb), better, note: comparable && better !== "tie" ? leader?.summary ?? "" : "" });
+    rows.push({ key, label: SCORE_CATEGORIES[key].label, a: sa === null ? "No aplica" : String(sa), b: sb === null ? "No aplica" : String(sb), better, note: sa === null && sb === null ? "No corresponde a este contenido y no suma ni resta." : comparable && better !== "tie" ? leader?.summary ?? "" : "" });
     if (comparable && better !== "tie") {
       const weight = ((ca?.weight ?? 0) + (cb?.weight ?? 0)) / 2;
       contributions.push({ label: SCORE_CATEGORIES[key].label, gap: Math.abs(gap), delta: (Math.abs(gap) * weight) / 100, winner: gap > 0 ? "a" : "b", summary: leader?.summary ?? "" });
@@ -44,9 +44,9 @@ export function compareAnalyses(a: ComparableAnalysis, b: ComparableAnalysis, go
 
   const facts: [string, string, (t: TechnicalReport) => string][] = [
     ["duration", "Duración", (t) => `${Math.round(t.probe.durationSec)} s`],
-    ["first_cut", "Primer corte", (t) => (t.cuts.length ? `${t.cuts[0].toFixed(1)} s` : "Sin cortes")],
-    ["pace", "Ritmo", (t) => `${t.cutsPerMinute} cortes por minuto`],
-    ["loudness", "Volumen", (t) => (t.audio.integratedLufs === null ? "Sin audio" : `${t.audio.integratedLufs} LUFS`)],
+    ["first_cut", "Primer corte", (t) => (t.cuts.length ? `${number(t.cuts[0], 1)} s` : "Sin cortes")],
+    ["pace", "Ritmo", (t) => `${number(t.cutsPerMinute, 1)} cortes/min`],
+    ["loudness", "Volumen", (t) => (t.audio.integratedLufs === null ? "Sin audio" : `${number(t.audio.integratedLufs, 1)} LUFS`)],
     ["silence", "Silencios", (t) => `${Math.round(t.audio.silenceRatio * 100)}%`],
   ];
   for (const [key, label, read] of facts) {
