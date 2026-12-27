@@ -37,7 +37,7 @@ export function Results({ video, analysis, demo, isAdmin }: { video: VideoDetail
         {complete && <Section id="prioridades" title="Qué cambiar primero"><Priorities items={result.priorities} knowledge={knowledge} /></Section>}
         {complete && <Section id="categorias" title="Las 12 categorías" aside="Abrí cada una para ver la evidencia"><Categories categories={analysis.categories} result={result} /></Section>}
         <div id="contexto" className="grid scroll-mt-28 items-start gap-x-8 gap-y-12 *:min-w-0 lg:grid-cols-2">
-          <Section title="Recomendaciones de la plataforma" aside={knowledge && "Con la fuente de cada criterio"}><PlatformChecks checks={result.eligibility} knowledge={knowledge} /></Section>
+          <Section title="Recomendaciones de la plataforma" aside={knowledge && "Con la fuente de cada criterio"} className={complete ? undefined : "lg:col-span-2"}><PlatformChecks checks={result.eligibility} knowledge={knowledge} wide={!complete} /></Section>
           {complete && <Section title="Tendencias compatibles"><TrendMatches result={result} knowledge={knowledge} market={analysis.market} /></Section>}
         </div>
         <div id="ficha" className="grid scroll-mt-28 items-start gap-x-8 gap-y-12 *:min-w-0 lg:grid-cols-2">

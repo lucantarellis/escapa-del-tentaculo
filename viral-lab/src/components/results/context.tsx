@@ -4,7 +4,7 @@ import { Provenance, StateBadge, signalBasis } from "@/components/intelligence/p
 import { Badge, EmptyState, type Tone } from "@/components/ui/display";
 import { PLATFORMS, TREND_CATEGORIES, TREND_PLATFORMS, marketLabel, type TrendCategory } from "@/lib/domain";
 import type { AnalysisResult, EligibilityCheck, KnowledgeSnapshot, PriorityItem, TrendMatch } from "@/lib/types";
-import { shortDate } from "@/lib/utils";
+import { cn, shortDate } from "@/lib/utils";
 import { Timestamps } from "./player";
 
 const EFFORT = { low: "Poco trabajo", medium: "Trabajo medio", high: "Bastante trabajo" } as const;
@@ -42,16 +42,16 @@ const CHECK: Record<EligibilityCheck["status"], { icon: LucideIcon; className: s
   fail: { icon: CircleX, className: "text-danger-ink", label: "No cumple" }, unknown: { icon: CircleHelp, className: "text-faint", label: "Sin revisar" },
 };
 
-export function PlatformChecks({ checks, knowledge }: { checks: EligibilityCheck[]; knowledge: KnowledgeSnapshot | null }) {
+export function PlatformChecks({ checks, knowledge, wide }: { checks: EligibilityCheck[]; knowledge: KnowledgeSnapshot | null; wide?: boolean }) {
   const signals = new Map(knowledge?.signals.map((s) => [s.id, s]));
   if (!checks.length) return <p className="text-sm text-muted">No hay criterios vigentes con chequeo automático para esta plataforma.</p>;
   const order = { fail: 0, warn: 1, unknown: 2, pass: 3 };
   return (
-    <ul className="card divide-y">
+    <ul className={cn("card", wide ? "grid gap-px overflow-hidden bg-line lg:grid-cols-2" : "divide-y")}>
       {[...checks].sort((a, b) => order[a.status] - order[b.status]).map((c) => {
         const ui = CHECK[c.status], s = c.signalId ? signals.get(c.signalId) : undefined;
         return (
-          <li key={`${c.platform}-${c.key}`} className="flex gap-3 px-4 py-3.5 text-sm sm:px-5">
+          <li key={`${c.platform}-${c.key}`} className={cn("flex gap-3 px-4 py-3.5 text-sm sm:px-5", wide && "bg-surface lg:last:odd:col-span-2")}>
             <ui.icon className={`mt-0.5 size-4 shrink-0 ${ui.className}`} aria-label={ui.label} />
             <div className="min-w-0">
               <p><span className="font-medium">{c.label}</span> <span className="text-faint">· {PLATFORMS[c.platform].label}</span></p>

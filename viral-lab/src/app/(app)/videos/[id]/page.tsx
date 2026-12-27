@@ -9,6 +9,7 @@ import { Results } from "@/components/results/results";
 import { AUDIENCES, CONTENT_CATEGORIES, GOALS, PLATFORMS, marketLabel } from "@/lib/domain";
 import { planHas } from "@/lib/plans";
 import { cn, dateTime } from "@/lib/utils";
+import { capabilities } from "@/server/ai";
 import { requireUser } from "@/server/auth";
 import { orNotFound } from "@/server/pages";
 import { videoDetail, type VideoDetail } from "@/server/services/analyses";
@@ -28,7 +29,7 @@ export default async function VideoPage({ params, searchParams }: { params: Prom
         lead={analysis && <span className="text-sm">{PLATFORMS[analysis.platform].label} · {GOALS[analysis.goal]} · {CONTENT_CATEGORIES[analysis.category]} · {AUDIENCES[analysis.audience]} · {marketLabel(analysis.market)}</span>}
         actions={<>
           {analysis?.status === "completed" && <Button asChild><Link href={`/videos/${video.id}/optimize?a=${analysis.id}`}><WandSparkles />OPTIMIZE MY VIDEO</Link></Button>}
-          {analysis?.status === "technical_only" && <RetryButton analysisId={analysis.id} label="Analizar con IA" />}
+          {analysis?.status === "technical_only" && capabilities().ai.ready && <RetryButton analysisId={analysis.id} label="Analizar con IA" />}
           <VideoMenu videoId={video.id} title={video.title} analysisId={analysis?.status === "completed" ? analysis.id : null} canReport={planHas(user.plan, "reports")} />
         </>}
       />

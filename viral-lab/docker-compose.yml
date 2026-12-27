@@ -1,0 +1,65 @@
+# Todo en una máquina: docker compose up --build
+# Lee .env (partí de .env.example). La base y los videos quedan en volúmenes.
+name: viral-lab
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://viral:${POSTGRES_PASSWORD:-viral}@db:5432/viral_lab
+  DATABASE_SSL: disable
+  STORAGE_LOCAL_DIR: /data/storage
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: viral
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-viral}
+      POSTGRES_DB: viral_lab
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U viral -d viral_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ., target: worker }
+    image: viral-lab-worker
+    env_file: .env
+    environment: *app-env
+    command: ["sh", "-c", "node --import tsx scripts/migrate.ts && node --import tsx scripts/seed.ts"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        S3_PUBLIC_ORIGIN: ${S3_PUBLIC_ORIGIN:-}
+    image: viral-lab-web
+    restart: unless-stopped
+    env_file: .env
+    environment: *app-env
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    image: viral-lab-worker
+    restart: unless-stopped
+    env_file: .env
+    environment: *app-env
+    stop_grace_period: 30s
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  postgres:
+  storage:
